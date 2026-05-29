@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() >= 4 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 1. Students collection
+    // Read: Only individual lookups by ID are allowed to students (no listing)
+    match /students/{studentId} {
+      allow get: if isValidId(studentId);
+      allow list: if false; // Students cannot list all students
+      allow write: if false; // No writes from client
+    }
+
+    // 2. Results collection
+    // Read: Only records with publishStatus=true are accessible
+    match /results/{resultId} {
+      allow get: if resource.data.publishStatus == true;
+      allow list: if resource.data.publishStatus == true;
+      allow write: if false; // No writes from client
+    }
+
+    // 3. Subjects collection
+    match /subjects/{subjectId} {
+      allow read: if true; // Publicly accessible to populate UI if needed
+      allow write: if false;
+    }
+  }
+}

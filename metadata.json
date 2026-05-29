@@ -1,0 +1,6 @@
+{
+  "name": "Chercher Secondary School Student Portal",
+  "description": "A standalone professional student result portal for Chercher Secondary School with PDF transcripts and dynamic results fetching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

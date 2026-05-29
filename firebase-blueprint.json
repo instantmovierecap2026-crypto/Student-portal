@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Basic details of a student",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "Unique student identifier (e.g., ST4959)" },
+        "studentName": { "type": "string" },
+        "sex": { "type": "string", "enum": ["Male", "Female"] },
+        "age": { "type": "number" },
+        "grade": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "grade"]
+    },
+    "Result": {
+      "title": "Result",
+      "description": "Academic result for a student",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "semester1": { "type": "number" },
+        "semester2": { "type": "number" },
+        "subjectAverage": { "type": "number" },
+        "semester1Total": { "type": "number" },
+        "semester1Average": { "type": "number" },
+        "semester1Rank": { "type": "number" },
+        "semester1Status": { "type": "string" },
+        "semester2Total": { "type": "number" },
+        "semester2Average": { "type": "number" },
+        "semester2Rank": { "type": "number" },
+        "semester2Status": { "type": "string" },
+        "finalTotal": { "type": "number" },
+        "finalAverage": { "type": "number" },
+        "finalRank": { "type": "number" },
+        "finalStatus": { "type": "string" },
+        "publishStatus": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "grade", "publishStatus"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Curriculum subjects assigned to grades",
+      "type": "object",
+      "properties": {
+        "subjectName": { "type": "string" },
+        "assignedGrade": { "type": "string" }
+      },
+      "required": ["subjectName", "assignedGrade"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student records indexed by their unique ID"
+    },
+    "/results/{resultId}": {
+      "schema": "Result",
+      "description": "Detailed academic results, typically one record per student per grade"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "List of subjects offered by the school"
+    }
+  }
+}
